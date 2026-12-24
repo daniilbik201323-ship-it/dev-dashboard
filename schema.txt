@@ -1,0 +1,22 @@
+polezniy-hlam/
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── db.py
+│   ├── models.py
+│   ├── schemas.py
+│   ├── checker.py
+│   ├── scheduler.py
+│   ├── templates/
+│   │   ├── base.html
+│   │   └── index.html
+│   └── static/
+│       ├── style.css
+│       └── app.js
+├── data/
+│   ├── ideas.json
+│   └── repos.json
+├── .env.example
+├── .gitignore
+├── requirements.txt
+└── README.md
