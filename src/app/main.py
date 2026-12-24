@@ -23,7 +23,7 @@ async def check_urls(request: Request, urls: Urls, timeout: int):
     async def fetch_urls(client, url: str):
         try:
             async with sem:
-                async with httpx.Timeout(timeout):
+                async with asyncio.timeout(timeout):
                     res = await client.get(urls)
                     if res.status_code == 200:
                         return {'status': 'ok'}
