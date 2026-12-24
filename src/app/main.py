@@ -9,7 +9,7 @@ app = FastAPI()
 
 templates = Jinja2Templates(directory="src/app/templates")
 
-# Роут отдачи HTML-файла
+# Отдачи HTML-файла
 @app.get('/')
 async def get_index(request: Request):
     return templates.TemplateResponse(
@@ -17,6 +17,7 @@ async def get_index(request: Request):
         context={'request': request}
     )
 
+# Чек доменов
 @app.post('/check/urls')
 async def check_urls(urls: Urls, timeout: int = 5):
     sem = asyncio.Semaphore(10)
