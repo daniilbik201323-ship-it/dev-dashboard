@@ -18,26 +18,26 @@ async def get_index(request: Request):
     )
 
 @app.post('/check/urls')
-async def check_urls(request: Request, urls: Urls, timeout: int):
-    sem = httpx.Semaphore(10)
-    async def fetch_urls(client, url: str):
+async def check_urls(urls: Urls, timeout: int = 5):
+    sem = asyncio.Semaphore(10)
+    async def fetch_one(client, url: str):
         try:
             async with sem:
                 async with asyncio.timeout(timeout):
-                    res = await client.get(urls)
+                    res = await client.get(url)
                     if res.status_code == 200:
-                        return {'status': 'ok'}
+                        return {'status': 'ok', 'url': url}
                     elif res.status_code == 404:
                         return {'status': 'NotFound'}
         except httpx.TimeoutException:
-            return {'status': 'TimeoutError'}
+            return {'status': 'TimeoutError', 'url': url}
         except httpx.ConnectError:
-            return {'status': 'ConnectError'}
+            return {'status': 'ConnectError', 'url': url}
         except Exception as e:
-            return {'status': 'error'}
+            return {'status': 'error', 'url': url}
 
     async with httpx.AsyncClient() as client:
-        tasks = [url for url in urls]
+        tasks = [fetch_one(client, url) for url in urls]
         result = asyncio.gather(*tasks)
     if result:
         return {'result': result}
