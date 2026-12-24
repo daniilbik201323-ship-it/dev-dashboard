@@ -1,0 +1,5 @@
+fastapi==0.99.0
+uvicorn==0.55.0
+sqlalchemy
+python-dotenv
+asyncpg==0.32.0
